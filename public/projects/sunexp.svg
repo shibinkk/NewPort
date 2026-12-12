@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" fill="none">
+  <defs>
+    <linearGradient id="sunRayV" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="routeGradV" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Vertical 3:4 Full-Bleed App Canvas -->
+  <rect width="900" height="1200" fill="#FAF9F6"/>
+
+  <!-- Top App Bar -->
+  <rect width="900" height="92" fill="#FFFFFF"/>
+  <line x1="0" y1="92" x2="900" y2="92" stroke="#E4E1DA" stroke-width="2"/>
+
+  <circle cx="58" cy="46" r="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <circle cx="58" cy="46" r="7" fill="#F59E0B"/>
+  <text x="88" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.02em" fill="#141413">SUNEXP</text>
+
+  <rect x="612" y="28" width="248" height="36" rx="18" fill="#E6F4F1" stroke="#99F6E4" stroke-width="1.5"/>
+  <circle cx="636" cy="46" r="5" fill="#0F766E"/>
+  <text x="744" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F766E">Optimal: Right Side</text>
+
+  <!-- Top Section: Vertical Route Map -->
+  <rect x="40" y="124" width="820" height="530" rx="20" fill="#F3F1EB" stroke="#DFDCD3" stroke-width="2"/>
+
+  <!-- Street Grid -->
+  <g stroke="#E3E0D6" stroke-width="2">
+    <line x1="40" y1="220" x2="860" y2="220"/>
+    <line x1="40" y1="330" x2="860" y2="330"/>
+    <line x1="40" y1="440" x2="860" y2="440"/>
+    <line x1="40" y1="550" x2="860" y2="550"/>
+    <line x1="180" y1="124" x2="180" y2="654"/>
+    <line x1="350" y1="124" x2="350" y2="654"/>
+    <line x1="520" y1="124" x2="520" y2="654"/>
+    <line x1="690" y1="124" x2="690" y2="654"/>
+  </g>
+
+  <!-- City Blocks -->
+  <rect x="70" y="148" width="88" height="56" rx="10" fill="#E7E4DA"/>
+  <rect x="202" y="242" width="124" height="72" rx="10" fill="#E7E4DA"/>
+  <rect x="544" y="352" width="124" height="72" rx="10" fill="#E2EBE7"/>
+  <rect x="372" y="462" width="124" height="72" rx="10" fill="#E7E4DA"/>
+
+  <!-- Sun & Golden Rays -->
+  <circle cx="144" cy="212" r="34" fill="#FEF3C7"/>
+  <circle cx="144" cy="212" r="19" fill="#F59E0B"/>
+  <polygon points="144,212 690,275 470,545" fill="url(#sunRayV)"/>
+  <g stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.8">
+    <line x1="176" y1="226" x2="500" y2="375"/>
+    <line x1="164" y1="242" x2="410" y2="470"/>
+    <line x1="186" y1="214" x2="620" y2="290"/>
+  </g>
+  <rect x="194" y="176" width="200" height="32" rx="8" fill="#FFFFFF" stroke="#FDE68A"/>
+  <text x="294" y="197" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#B45309">SUN AZIMUTH 248° W</text>
+
+  <!-- Route Curve -->
+  <path d="M150 584 C230 510, 310 470, 415 410 C515 352, 560 280, 670 232 C730 206, 765 182, 792 158" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+  <path d="M150 584 C230 510, 310 470, 415 410 C515 352, 560 280, 670 232 C730 206, 765 182, 792 158" stroke="url(#routeGradV)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="150" cy="584" r="13" fill="#FFFFFF" stroke="#141413" stroke-width="5"/>
+  <circle cx="792" cy="158" r="13" fill="#0F766E" stroke="#FFFFFF" stroke-width="5"/>
+
+  <rect x="64" y="592" width="290" height="42" rx="10" fill="#FFFFFF" stroke="#DFDCD3" stroke-width="1.5"/>
+  <text x="209" y="618" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="600" fill="#141413">BEARING: NNE 28° · 42 KM</text>
+
+  <!-- Middle Section: Top-Down Vehicle Exposure Split -->
+  <rect x="40" y="678" width="820" height="236" rx="20" fill="#FFFFFF" stroke="#E4E1DA" stroke-width="2"/>
+  <text x="72" y="718" font-family="ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.06em" fill="#575651">VEHICLE EXPOSURE SPLIT</text>
+
+  <rect x="396" y="710" width="108" height="178" rx="34" fill="#FAF9F6" stroke="#141413" stroke-width="3"/>
+  <rect x="412" y="746" width="76" height="42" rx="8" fill="#E6F4F1" stroke="#0F766E" stroke-width="2"/>
+  <rect x="412" y="804" width="76" height="54" rx="8" fill="#F2F0EB" stroke="#D6D2C9" stroke-width="1.5"/>
+  <path d="M396 742 C396 724, 406 712, 424 710 L424 888 C406 886, 396 874, 396 856 Z" fill="#F59E0B" opacity="0.25"/>
+  <line x1="450" y1="690" x2="450" y2="710" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="450,682 442,695 458,695" fill="#0F766E"/>
+
+  <text x="275" y="796" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="600" fill="#B45309">DIRECT SUN</text>
+  <line x1="210" y1="812" x2="378" y2="812" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <text x="625" y="796" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="600" fill="#0F766E">MINIMAL GLARE</text>
+  <line x1="522" y1="812" x2="690" y2="812" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="5 5"/>
+
+  <!-- Bottom Section: Left vs Right Exposure Gauges -->
+  <rect x="40" y="938" width="396" height="222" rx="20" fill="#FFFFFF" stroke="#FCD34D" stroke-width="2"/>
+  <circle cx="144" cy="1049" r="56" stroke="#FEF3C7" stroke-width="12"/>
+  <circle cx="144" cy="1049" r="56" stroke="#F59E0B" stroke-width="12" stroke-dasharray="274 352" stroke-linecap="round" transform="rotate(-90 144 1049)"/>
+  <text x="144" y="1061" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="700" fill="#141413">78%</text>
+  <text x="242" y="1036" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" fill="#B45309">Left Side</text>
+  <text x="242" y="1068" font-family="ui-monospace, monospace" font-size="14" fill="#575651">HIGH SUN EXPOSURE</text>
+
+  <rect x="464" y="938" width="396" height="222" rx="20" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2"/>
+  <circle cx="568" cy="1049" r="56" stroke="#E6F4F1" stroke-width="12"/>
+  <circle cx="568" cy="1049" r="56" stroke="#0F766E" stroke-width="12" stroke-dasharray="78 352" stroke-linecap="round" transform="rotate(-90 568 1049)"/>
+  <text x="568" y="1061" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="700" fill="#141413">22%</text>
+  <text x="666" y="1036" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" fill="#0F766E">Right Side</text>
+  <text x="666" y="1068" font-family="ui-monospace, monospace" font-size="14" fill="#0F766E">OPTIMAL · SHADED</text>
+</svg>
