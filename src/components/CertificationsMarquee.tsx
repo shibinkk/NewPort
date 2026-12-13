@@ -19,9 +19,13 @@ import {
 const AUTO_SCROLL_SPEED_PX_PER_SEC = 48;
 
 export function CertificationsMarquee() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const halfWidthRef = useRef(0);
+  const isInViewRef = useRef(false);
   const isHoveredRef = useRef(false);
   const isDraggingRef = useRef(false);
+  const startLoopRef = useRef<(() => void) | null>(null);
   const dragStartXRef = useRef(0);
   const dragStartScrollRef = useRef(0);
   const didDragRef = useRef(false);
@@ -29,44 +33,103 @@ export function CertificationsMarquee() {
   const [isDragging, setIsDragging] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  // Seamless linear auto-scroll using native scrollLeft (compatible with manual scroll/drag)
+  // Cache scrollWidth/2 via ResizeObserver and pause RAF when offscreen or hidden
   useEffect(() => {
     const scroller = scrollerRef.current;
-    if (!scroller || prefersReducedMotion()) return;
+    const container = containerRef.current;
+    if (!scroller || !container) return;
+
+    const updateHalfWidth = () => {
+      halfWidthRef.current = scroller.scrollWidth / 2;
+    };
+    updateHalfWidth();
+
+    const resizeObserver = new ResizeObserver(updateHalfWidth);
+    resizeObserver.observe(scroller);
+
+    if (prefersReducedMotion()) {
+      return () => resizeObserver.disconnect();
+    }
 
     let rafId = 0;
-    let lastTime = performance.now();
+    let lastTime = 0;
     let carry = 0;
 
+    const shouldRun = () =>
+      isInViewRef.current &&
+      !document.hidden &&
+      !isHoveredRef.current &&
+      !isDraggingRef.current &&
+      selectedIndex === null;
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      rafId = 0;
+      if (!shouldRun()) return;
+
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
       lastTime = now;
 
-      if (
-        !isHoveredRef.current &&
-        !isDraggingRef.current &&
-        selectedIndex === null
-      ) {
-        const halfWidth = scroller.scrollWidth / 2;
-        if (halfWidth > 0) {
-          carry += AUTO_SCROLL_SPEED_PX_PER_SEC * dt;
-          if (carry >= 1) {
-            const step = Math.floor(carry);
-            carry -= step;
-            let next = scroller.scrollLeft + step;
-            if (next >= halfWidth) {
-              next -= halfWidth;
-            }
-            scroller.scrollLeft = next;
+      const halfWidth = halfWidthRef.current;
+      if (halfWidth > 0) {
+        carry += AUTO_SCROLL_SPEED_PX_PER_SEC * dt;
+        if (carry >= 1) {
+          const step = Math.floor(carry);
+          carry -= step;
+          let next = scroller.scrollLeft + step;
+          if (next >= halfWidth) {
+            next -= halfWidth;
           }
+          scroller.scrollLeft = next;
         }
       }
 
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const startLoop = () => {
+      if (!rafId && shouldRun()) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+    startLoopRef.current = startLoop;
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isInViewRef.current = Boolean(entries[0]?.isIntersecting);
+        if (isInViewRef.current) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: "150px 0px" }
+    );
+    intersectionObserver.observe(container);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      startLoopRef.current = null;
+      stopLoop();
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, [selectedIndex]);
 
   // Attach window-level mouse drag listeners without calling setPointerCapture on pointerdown,
@@ -91,6 +154,7 @@ export function CertificationsMarquee() {
       if (!isDraggingRef.current) return;
       isDraggingRef.current = false;
       setIsDragging(false);
+      startLoopRef.current?.();
       setTimeout(() => {
         didDragRef.current = false;
       }, 60);
@@ -104,12 +168,11 @@ export function CertificationsMarquee() {
     };
   }, []);
 
-  // Keep manual scroll seamless when reaching either boundary
+  // Keep manual scroll seamless when reaching either boundary using cached halfWidth
   const handleScrollWrap = () => {
     const scroller = scrollerRef.current;
-    if (!scroller) return;
-    const halfWidth = scroller.scrollWidth / 2;
-    if (halfWidth <= 0) return;
+    const halfWidth = halfWidthRef.current;
+    if (!scroller || halfWidth <= 0) return;
 
     if (scroller.scrollLeft >= halfWidth) {
       scroller.scrollLeft -= halfWidth;
@@ -132,7 +195,7 @@ export function CertificationsMarquee() {
   const nudgeScroll = (direction: -1 | 1) => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
-    const halfWidth = scroller.scrollWidth / 2;
+    const halfWidth = halfWidthRef.current || scroller.scrollWidth / 2;
     const step = 360 * direction;
 
     if (direction < 0 && scroller.scrollLeft + step < 0 && halfWidth > 0) {
@@ -209,12 +272,14 @@ export function CertificationsMarquee() {
 
       {/* Linear auto-scroll + manual horizontal scroll container */}
       <div
+        ref={containerRef}
         className="relative mt-6 overflow-hidden rounded-2xl border border-border-hairline bg-surface/60"
         onMouseEnter={() => {
           isHoveredRef.current = true;
         }}
         onMouseLeave={() => {
           isHoveredRef.current = false;
+          startLoopRef.current?.();
         }}
       >
         {/* Subtle edge fade masks */}
@@ -401,7 +466,7 @@ function CertificateCard({
           draggable={false}
           className="h-full w-full object-contain p-2.5 transition-transform duration-300 group-hover:scale-[1.02]"
         />
-        <span className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-border-hairline bg-paper/90 text-ink opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+        <span className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-border-hairline bg-paper/95 text-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100">
           <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
       </div>

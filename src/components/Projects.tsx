@@ -57,7 +57,7 @@ export function Projects() {
       >
         <div
           ref={trackRef}
-          className="mx-auto flex max-w-6xl flex-col gap-8 px-6 lg:mx-0 lg:w-max lg:max-w-none lg:flex-row lg:gap-8 lg:px-[max(2rem,calc((100vw-72rem)/2+2rem))]"
+          className="mx-auto flex max-w-6xl flex-col gap-8 px-6 lg:mx-0 lg:w-max lg:max-w-none lg:flex-row lg:gap-8 lg:px-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:will-change-transform"
         >
           {projectsData.map((project) => (
             <article
@@ -176,7 +176,7 @@ export function Projects() {
           >
             <div
               ref={progressBarRef}
-              className="h-full w-full origin-left bg-accent"
+              className="h-full w-full origin-left bg-accent will-change-transform"
               style={{ transform: "scaleX(0)" }}
             />
           </div>

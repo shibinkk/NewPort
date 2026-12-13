@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { ColorIcon } from "@/components/TechLogo";
-import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { profileData } from "@/data/profile";
 
 const navItems = [
@@ -19,21 +18,53 @@ const navItems = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const progress = useScrollProgress();
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const scrolledRef = useRef(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    let rafId = 0;
+
+    const updateScrollUI = () => {
+      rafId = 0;
+      const scrollTop = window.scrollY;
+      const nextScrolled = scrollTop > 24;
+      if (nextScrolled !== scrolledRef.current) {
+        scrolledRef.current = nextScrolled;
+        setScrolled(nextScrolled);
+      }
+
+      const bar = progressBarRef.current;
+      if (bar) {
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const nextProgress =
+          docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        bar.style.transform = `scaleX(${nextProgress})`;
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateScrollUI);
+      }
+    };
+
+    updateScrollUI();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 will-change-transform transition-colors duration-200 ${
         scrolled
-          ? "border-b border-border-hairline bg-paper/90 backdrop-blur-md"
-          : "border-b border-transparent bg-paper/40 backdrop-blur-[2px]"
+          ? "border-b border-border-hairline bg-paper/95 shadow-[0_1px_10px_rgba(20,20,19,0.03)]"
+          : "border-b border-transparent bg-paper/75"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8">
@@ -107,8 +138,9 @@ export function Navbar() {
         className="h-[2px] w-full bg-transparent"
       >
         <div
-          className="h-full origin-left bg-accent transition-transform duration-75"
-          style={{ transform: `scaleX(${progress})` }}
+          ref={progressBarRef}
+          className="h-full origin-left bg-accent will-change-transform"
+          style={{ transform: "scaleX(0)" }}
         />
       </div>
 

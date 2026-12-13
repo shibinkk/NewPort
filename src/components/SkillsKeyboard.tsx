@@ -70,27 +70,18 @@ function MechanicalKey({
       {glowColor && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-1 -bottom-0.5 h-2 rounded-full blur-[5px]"
-          style={{ backgroundColor: glowColor }}
+          className="pointer-events-none absolute -inset-x-0.5 -bottom-1.5 h-3.5 rounded-full"
+          style={{
+            background: `radial-gradient(ellipse at center, ${glowColor} 0%, transparent 72%)`,
+          }}
         />
       )}
-      <motion.button
+      <button
         type="button"
         onClick={onClick}
         aria-label={ariaLabel || label}
-        whileHover={{ y: -0.8 }}
-        whileTap={{
-          y: 3.5,
-          boxShadow:
-            tone === "slate"
-              ? "0 1px 0 #3E504B"
-              : tone === "sage"
-              ? "0 1px 0 #B3C0BA"
-              : "0 1px 0 #CECCC4",
-        }}
-        transition={{ type: "spring", stiffness: 520, damping: 32 }}
         style={{ boxShadow: keycapShadow(tone, false) }}
-        className={`relative flex h-10 w-full cursor-pointer flex-col items-center justify-center rounded-[7px] border px-1 font-mono text-[8px] font-semibold tracking-tight sm:h-11 sm:text-[9px] ${keycapClasses(
+        className={`relative flex h-10 w-full cursor-pointer flex-col items-center justify-center rounded-[7px] border px-1 font-mono text-[8px] font-semibold tracking-tight transition-transform duration-150 ease-out hover:-translate-y-[0.8px] active:translate-y-[3.5px] sm:h-11 sm:text-[9px] ${keycapClasses(
           tone,
           false
         )}`}
@@ -99,7 +90,7 @@ function MechanicalKey({
           <span className="text-[7px] leading-none opacity-70">{subLabel}</span>
         )}
         <span className="truncate leading-tight">{label}</span>
-      </motion.button>
+      </button>
     </div>
   );
 }
@@ -141,16 +132,18 @@ function ToolKeycap({
       style={{ gridColumn: `span ${colSpan} / span ${colSpan}` }}
       className="relative"
     >
-      {/* Subtle underglow matching reference keyboard */}
+      {/* Subtle underglow matching reference keyboard without GPU blur filters */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0.5 -bottom-0.5 h-2.5 rounded-full blur-[6px] transition-opacity duration-300"
+        className="pointer-events-none absolute -inset-x-0.5 -bottom-1.5 h-4 rounded-full transition-opacity duration-200"
         style={{
-          backgroundColor: isPressed ? "rgba(15, 118, 110, 0.55)" : glowColor,
-          opacity: isPressed ? 1 : 0.7,
+          background: `radial-gradient(ellipse at center, ${
+            isPressed ? "rgba(15, 118, 110, 0.55)" : glowColor
+          } 0%, transparent 72%)`,
+          opacity: isPressed ? 1 : 0.75,
         }}
       />
-      <motion.button
+      <button
         id={`qa-key-${item.id}`}
         type="button"
         role="option"
@@ -158,21 +151,12 @@ function ToolKeycap({
         aria-label={`${item.name} (${item.category})`}
         onClick={onSelect}
         onKeyDown={onKeyNav}
-        initial={false}
-        animate={{
-          y: isPressed ? 3.5 : 0,
-          boxShadow: keycapShadow("ivory", isPressed),
-        }}
-        whileHover={isPressed ? undefined : { y: -1 }}
-        whileTap={{
-          y: 3.5,
-          boxShadow: keycapShadow("ivory", true),
-        }}
-        transition={{ type: "spring", stiffness: 480, damping: 30 }}
-        className={`group relative flex h-10 w-full cursor-pointer flex-col items-center justify-center rounded-[7px] border p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:h-11 ${keycapClasses(
-          "ivory",
+        style={{ boxShadow: keycapShadow("ivory", isPressed) }}
+        className={`group relative flex h-10 w-full cursor-pointer flex-col items-center justify-center rounded-[7px] border p-1 transition-[transform,box-shadow,border-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:h-11 ${
           isPressed
-        )}`}
+            ? "translate-y-[3.5px]"
+            : "hover:-translate-y-[1px] active:translate-y-[3.5px]"
+        } ${keycapClasses("ivory", isPressed)}`}
       >
         {/* Top-left subtle QWERTY key legend */}
         <span
@@ -197,7 +181,7 @@ function ToolKeycap({
           size={18}
           className="mt-1 h-[17px] w-[17px] transition-transform duration-200 group-hover:scale-110 sm:h-[19px] sm:w-[19px]"
         />
-      </motion.button>
+      </button>
     </div>
   );
 }

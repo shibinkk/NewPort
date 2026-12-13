@@ -27,12 +27,13 @@ export function animateProjectsHorizontal(
     const tween = gsap.to(trackEl, {
       x: () => -getScrollAmount(),
       ease: "none",
+      force3D: true,
       scrollTrigger: {
         trigger: pinWrapperEl,
         start: "top 96px",
         end: () => `+=${getScrollAmount()}`,
         pin: true,
-        scrub: 0.75,
+        scrub: 0.25,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: (self) => {

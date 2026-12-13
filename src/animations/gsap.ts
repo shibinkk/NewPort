@@ -10,6 +10,7 @@ export function ensureGsapRegistered() {
   if (typeof window === "undefined") return;
   if (!pluginsRegistered) {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     pluginsRegistered = true;
   }
 }
@@ -33,9 +34,9 @@ export function initLenisWithGsap(): () => void {
   }
 
   const lenis = new Lenis({
-    duration: 1.1,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    lerp: 0.12,
     smoothWheel: true,
+    wheelMultiplier: 1,
     touchMultiplier: 1,
   });
 
@@ -48,7 +49,26 @@ export function initLenisWithGsap(): () => void {
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 
+  // Smoothly handle in-page anchor links through Lenis without CSS scroll-behavior conflict
+  const handleAnchorClick = (event: MouseEvent) => {
+    const target = event.target as HTMLElement | null;
+    const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+    if (!anchor) return;
+
+    const hash = anchor.getAttribute("href");
+    if (!hash || hash === "#") return;
+
+    const destination = document.querySelector(hash);
+    if (!destination) return;
+
+    event.preventDefault();
+    lenis.scrollTo(destination as HTMLElement, { offset: -72 });
+  };
+
+  document.addEventListener("click", handleAnchorClick);
+
   return () => {
+    document.removeEventListener("click", handleAnchorClick);
     gsap.ticker.remove(tick);
     lenis.destroy();
   };
