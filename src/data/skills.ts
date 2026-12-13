@@ -26,9 +26,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Test Automation",
     keyCode: "K-01",
     summary:
-      "Primary end-to-end web automation framework used in production QA workflows at Gritstone Technologies.",
+      "My primary E2E automation framework at Gritstone Technologies for production web regression.",
     usage:
-      "Built 40+ Playwright automation scripts paired with the MCP Server across the Espacia HR Portal and Espace Employee Portal, cutting manual regression testing time by 35%.",
+      "I built 40+ Playwright automation scripts integrated with the MCP Server across Espacia (HR Portal) and Espace (Employee Portal), cutting manual regression time by 35%.",
   },
   {
     id: "selenium",
@@ -38,9 +38,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Test Automation",
     keyCode: "K-02",
     summary:
-      "Cross-browser UI automation framework for functional and regression verification of web applications.",
+      "Where I first learned browser UI automation during my Software Tester internship at Luminar Technolab.",
     usage:
-      "Developed Selenium WebDriver scripts during the Luminar Technolab QA internship to automate repetitive browser checks and improve regression efficiency.",
+      "I practiced element locators, waits, and cross-browser scripts with Selenium WebDriver to automate repetitive web checks and speed up regression runs.",
   },
   {
     id: "testng",
@@ -50,9 +50,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Test Automation",
     keyCode: "K-03",
     summary:
-      "Structured test runner and assertion framework for organizing Java-based automation suites.",
+      "Used alongside Selenium WebDriver and Java to structure and organize my automation test suites.",
     usage:
-      "Used with Selenium WebDriver for test grouping, parameterization, execution ordering, and structured pass/fail reporting.",
+      "I learned to configure annotations, assertions, test grouping, and execution sequencing so automated Selenium runs produce clean pass/fail reports.",
   },
   {
     id: "appium",
@@ -62,9 +62,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Mobile Automation",
     keyCode: "K-04",
     summary:
-      "Cross-platform mobile test automation framework for Android and iOS application testing.",
+      "Applied in cross-platform mobile QA while testing the HRMS Mobile Application.",
     usage:
-      "Applied alongside manual mobile QA for validating the cross-platform HRMS Mobile Application across core user journeys.",
+      "I worked with Appium alongside structured manual mobile testing to validate core employee journeys across mobile builds before sprint releases.",
   },
   {
     id: "mcp-server",
@@ -74,9 +74,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "AI-Assisted QA",
     keyCode: "K-05",
     summary:
-      "Model Context Protocol tooling integrated directly into Playwright test authoring and browser inspection.",
+      "Integrated directly into my Playwright workflow to accelerate script authoring and selector inspection.",
     usage:
-      "Combined with Playwright to accelerate selector discovery, script authoring, and coverage expansion across 40+ automated HRMS regression tests.",
+      "I combined the MCP Server with Playwright to inspect live DOM states, find resilient selectors faster, and scale our HRMS suite to 40+ automated tests.",
   },
   {
     id: "azure-devops",
@@ -86,9 +86,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "QA & DevOps",
     keyCode: "K-06",
     summary:
-      "Agile sprint planning, work item tracking, and test management platform for engineering collaboration.",
+      "My daily platform for Agile sprint planning, test execution tracking, and release sign-offs.",
     usage:
-      "Used daily in Agile sprints to track test execution cycles, release validation, and defect resolution with developers and business analysts.",
+      "I use Azure DevOps in every sprint to manage test cycles, track defects, and collaborate closely with developers and business analysts on timely fixes.",
   },
   {
     id: "jira",
@@ -98,9 +98,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Defect Tracking",
     keyCode: "K-07",
     summary:
-      "Issue and defect lifecycle management tool for clear bug triage and sprint visibility.",
+      "Learned structured bug reporting and defect life-cycle management in Jira during my QA internship.",
     usage:
-      "Logged reproducible defects with steps, severity, and verification evidence from manual, API, and regression test runs.",
+      "I logged reproducible defects with clear reproduction steps, severity, and test evidence, tracking issues from initial triage through final verification.",
   },
   {
     id: "postman",
@@ -110,9 +110,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "API Testing",
     keyCode: "K-08",
     summary:
-      "REST API client for inspecting endpoints, request payloads, status codes, and response contracts.",
+      "Learned REST API validation with Postman during my Luminar Technolab internship and backend checks.",
     usage:
-      "Executed functional REST API test suites and verified backend data integrity prior to UI integration.",
+      "I tested API endpoints, request payloads, status codes, and response contracts in Postman to catch backend data issues prior to UI testing.",
   },
   {
     id: "jmeter",
@@ -122,9 +122,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Performance Testing",
     keyCode: "K-09",
     summary:
-      "Apache JMeter load and performance testing tool for measuring endpoint responsiveness under concurrent load.",
+      "Learned performance and load testing fundamentals with Apache JMeter during my QA internship.",
     usage:
-      "Configured and ran baseline performance test plans to evaluate response times and stability on web endpoints.",
+      "I set up test plans with thread groups and listeners to run baseline load tests and evaluate web endpoint response times under concurrent traffic.",
   },
   {
     id: "java",
@@ -134,9 +134,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Programming",
     keyCode: "K-10",
     summary:
-      "Object-oriented programming language powering Selenium WebDriver and TestNG automation suites.",
+      "Core OOP language I learned in B.Tech CSE and applied in Selenium WebDriver & TestNG automation.",
     usage:
-      "Used to author maintainable page-object test scripts, assertions, and reusable QA utilities.",
+      "I used Java to build structured browser automation scripts, reusable test helpers, and clean TestNG assertions during my QA training and practice.",
   },
   {
     id: "sql",
@@ -146,9 +146,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Database Validation",
     keyCode: "K-11",
     summary:
-      "Structured query language for verifying backend persistence, records, and data consistency.",
+      "Learned relational querying in my CSE degree and used it to validate backend data persistence.",
     usage:
-      "Queried relational tables to cross-check UI/API mutations against stored database state during testing.",
+      "I write SQL queries to verify that actions triggered in the UI or API are stored accurately and consistently in relational database tables.",
   },
   {
     id: "python",
@@ -158,9 +158,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Programming",
     keyCode: "K-12",
     summary:
-      "General-purpose scripting language used across backend integrations, tooling, and automation tasks.",
+      "Used for backend integrations and scripting starting from my B.Tech engineering projects.",
     usage:
-      "Applied in software engineering coursework and the AutoLib smart library management system.",
+      "I used Python in the AutoLib smart library system and coursework to connect application workflows, cloud databases, and hardware-side logic.",
   },
   {
     id: "javascript",
@@ -170,9 +170,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Programming",
     keyCode: "K-13",
     summary:
-      "Web scripting language used for Playwright test automation and interactive frontend development.",
+      "Powers both my Playwright automation scripts at work and interactive frontend projects.",
     usage:
-      "Powers modern Playwright end-to-end test scripts as well as frontend applications like SunExp.",
+      "I write asynchronous Playwright E2E scripts in JavaScript daily and previously built the SunExp route-sunlight web application with it.",
   },
   {
     id: "c",
@@ -182,9 +182,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Programming",
     keyCode: "K-14",
     summary:
-      "Foundational systems programming language from B.Tech Computer Science and Engineering.",
+      "My first programming language, learned during B.Tech Computer Science & Engineering.",
     usage:
-      "Built core algorithmic and memory-level programming fundamentals during undergraduate engineering.",
+      "Learning C gave me a solid grounding in algorithms, control flow, and low-level debugging that still sharpens how I investigate software defects.",
   },
   {
     id: "git",
@@ -194,9 +194,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Version Control",
     keyCode: "K-15",
     summary:
-      "Distributed version control system for managing test automation branches and commit history.",
+      "Used across my SDET work and projects to manage branches and keep test suites cleanly versioned.",
     usage:
-      "Used for clean feature-branch workflows, pull-request reviews, and maintaining automation script versions.",
+      "I use Git daily for feature-branch workflows, clean commits, and syncing Playwright automation updates with ongoing sprint releases.",
   },
   {
     id: "github",
@@ -206,9 +206,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Version Control",
     keyCode: "K-16",
     summary:
-      "Collaborative code hosting platform for repositories, reviews, and project versioning.",
+      "Where I host, maintain, and collaborate on my software projects and test automation code.",
     usage:
-      "Hosts project source code, test automation scripts, and collaborative development workflows.",
+      "I manage repositories—including SunExp, AutoLib, and this portfolio—on GitHub using pull requests and structured version control.",
   },
   {
     id: "manual-testing",
@@ -218,9 +218,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Testing Discipline",
     keyCode: "D-01",
     summary:
-      "Structured exploratory and test-case-driven verification across UI, usability, compatibility, and security.",
+      "The core foundation of my QA work—practiced across production HRMS builds and Book Cart.",
     usage:
-      "Designed and executed detailed test cases across Espacia HRMS, Espace Employee Portal, Mobile App, and Book Cart.",
+      "I design and execute detailed test cases covering functional, usability, compatibility, and security checks across Espacia, Espace, Mobile App, and Book Cart.",
   },
   {
     id: "automation-testing",
@@ -230,9 +230,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Testing Discipline",
     keyCode: "D-02",
     summary:
-      "Repeatable script-based verification reducing manual effort and catching regressions early in sprints.",
+      "My primary focus as an SDET: turning repetitive checks into fast, dependable test suites.",
     usage:
-      "Delivered 40+ Playwright scripts with MCP Server plus Selenium WebDriver suites across web workflows.",
+      "I built 40+ Playwright scripts with the MCP Server in production and Selenium WebDriver suites during my internship, cutting manual regression time by 35%.",
   },
   {
     id: "api-testing",
@@ -242,9 +242,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Testing Discipline",
     keyCode: "D-03",
     summary:
-      "Validating REST endpoints, headers, status codes, schema payloads, and edge-case responses.",
+      "Learned and practiced to catch backend contract issues early before they reach the UI.",
     usage:
-      "Verified RESTful services using Postman before UI regression cycles and release sign-offs.",
+      "Using Postman, I test REST endpoints, request headers, status codes, and response schemas to verify service reliability prior to regression cycles.",
   },
   {
     id: "regression-testing",
@@ -254,9 +254,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Testing Discipline",
     keyCode: "D-04",
     summary:
-      "Ensuring new features and bug fixes never break existing production workflows.",
+      "Executed every sprint so new HRMS features and fixes never break existing workflows.",
     usage:
-      "Automated core HRMS regression paths with Playwright, cutting manual regression effort by 35%.",
+      "I maintain structured regression suites and 40+ automated Playwright scripts across web and mobile builds, reducing manual regression effort by 35%.",
   },
   {
     id: "functional-testing",
@@ -266,9 +266,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Testing Discipline",
     keyCode: "D-05",
     summary:
-      "Verifying every user journey and business requirement against acceptance criteria.",
+      "Practiced across web and mobile releases to verify every flow against business requirements.",
     usage:
-      "Validated registration, login, search, cart, checkout, and HR portal workflows end to end.",
+      "I validated end-to-end journeys across HR/employee portals as well as Book Cart's registration, login, search, cart, and checkout features.",
   },
   {
     id: "smoke-testing",
@@ -278,9 +278,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Testing Discipline",
     keyCode: "D-06",
     summary:
-      "Fast build-verification checks confirming critical paths work before deeper QA cycles.",
+      "My first verification gate on new sprint builds to confirm core paths work before deeper QA.",
     usage:
-      "Executed rapid smoke checks on new sprint builds across Espacia, Espace, and Mobile releases.",
+      "I run rapid smoke checks on fresh Espacia, Espace, and Mobile builds so unstable deployments are flagged early without wasting full QA cycles.",
   },
   {
     id: "sanity-testing",
@@ -290,9 +290,9 @@ export const qaKeyboardKeys: QaKeyItem[] = [
     category: "Testing Discipline",
     keyCode: "D-07",
     summary:
-      "Targeted verification after bug fixes or minor releases to confirm stability in affected modules.",
+      "Focused re-testing after bug fixes to confirm affected modules are stable for release.",
     usage:
-      "Verified resolved defects quickly in collaboration with developers and business analysts before release.",
+      "After developers push fixes in Azure DevOps or Jira, I run targeted sanity checks alongside devs and business analysts to sign off on releases.",
   },
 ];
 

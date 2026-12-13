@@ -609,7 +609,7 @@ export function SkillsKeyboard() {
 
             <div className="rounded-xl border border-border-hairline bg-paper p-4 md:col-span-7">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
-                Real-World Application
+                My Experience &amp; Usage
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-ink">
                 {activeKey.usage}
