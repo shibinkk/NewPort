@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { animateProjectsHorizontal } from "@/animations/projectAnimations";
 import { ColorIcon, TechLogo } from "@/components/TechLogo";
@@ -11,6 +11,7 @@ export function Projects() {
   const pinWrapperRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     if (!sectionRef.current || !pinWrapperRef.current || !trackRef.current) {
@@ -20,9 +21,13 @@ export function Projects() {
       sectionRef.current,
       pinWrapperRef.current,
       trackRef.current,
-      progressBarRef.current
+      progressBarRef.current,
+      projectsData.length,
+      setActiveIndex
     );
   }, []);
+
+  const activeProject = projectsData[activeIndex] ?? projectsData[0];
 
   return (
     <section
@@ -53,7 +58,7 @@ export function Projects() {
       {/* Pinned horizontal track on desktop, vertical stack on mobile/tablet */}
       <div
         ref={pinWrapperRef}
-        className="mt-10 overflow-hidden lg:mt-12"
+        className="mt-8 overflow-hidden lg:mt-8"
       >
         <div
           ref={trackRef}
@@ -63,10 +68,10 @@ export function Projects() {
             <article
               key={project.id}
               data-project-card
-              className="grid overflow-hidden rounded-2xl border border-border-hairline bg-surface shadow-[0_2px_16px_rgba(20,20,19,0.03)] lg:w-[82vw] lg:max-w-[940px] lg:shrink-0 lg:grid-cols-12"
+              className="grid overflow-hidden rounded-2xl border border-border-hairline bg-surface shadow-[0_2px_16px_rgba(20,20,19,0.03)] lg:w-[86vw] lg:max-w-[1000px] lg:shrink-0 lg:grid-cols-12"
             >
               {/* Visual showcase */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-border-hairline bg-[#ECEAE3] lg:col-span-6 lg:aspect-auto lg:min-h-[460px] lg:border-b-0 lg:border-r">
+              <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-border-hairline bg-[#ECEAE3] lg:col-span-5 lg:aspect-auto lg:min-h-[440px] lg:border-b-0 lg:border-r">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={project.image}
@@ -78,41 +83,43 @@ export function Projects() {
               </div>
 
               {/* Project narrative: Problem, Approach, Outcome */}
-              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+              <div className="flex flex-col justify-between p-6 lg:col-span-7 lg:px-7 lg:py-6">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-paper px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
-                      <span>{project.index}</span>
-                      <span className="text-ink-muted">/</span>
-                      <span>{project.category}</span>
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-paper px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
+                        <span>{project.index}</span>
+                        <span className="text-ink-muted">/</span>
+                        <span>{project.category}</span>
+                      </span>
+                      {project.id === "hrms-qa" && (
+                        <div className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-paper px-2.5 py-0.5">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src="/logos/espace.svg"
+                            alt="Espace HRMS logo"
+                            width={14}
+                            height={13}
+                            className="h-3 w-auto object-contain"
+                          />
+                          <span className="font-mono text-[10px] font-medium text-ink-muted">
+                            Espace / Espacia
+                          </span>
+                        </div>
+                      )}
+                    </div>
                     <span className="font-mono text-xs text-ink-muted">
                       {project.period}
                     </span>
                   </div>
-                  {project.id === "hrms-qa" && (
-                    <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-border-hairline bg-paper px-2.5 py-1">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/logos/espace.svg"
-                        alt="Espace HRMS logo"
-                        width={16}
-                        height={15}
-                        className="h-3.5 w-auto object-contain"
-                      />
-                      <span className="font-mono text-[10px] font-medium text-ink-muted">
-                        Espace / Espacia
-                      </span>
-                    </div>
-                  )}
 
-                  <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink">
+                  <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                     {project.title}
                   </h3>
 
-                  <dl className="mt-5 space-y-3 text-sm leading-relaxed">
+                  <dl className="mt-3.5 space-y-2.5 text-[13px] leading-relaxed sm:text-sm">
                     <div>
-                      <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                      <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
                         Problem
                       </dt>
                       <dd className="mt-0.5 text-ink-muted">
@@ -120,7 +127,7 @@ export function Projects() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                      <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
                         Approach
                       </dt>
                       <dd className="mt-0.5 text-ink-muted">
@@ -128,14 +135,14 @@ export function Projects() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                      <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
                         Outcome
                       </dt>
                       <dd className="mt-0.5 text-ink">{project.outcome}</dd>
                     </div>
                   </dl>
 
-                  <ul className="mt-4 space-y-1.5 border-t border-border-hairline pt-4">
+                  <ul className="mt-3.5 space-y-1 border-t border-border-hairline pt-3">
                     {project.highlights.map((item) => (
                       <li
                         key={item}
@@ -148,7 +155,7 @@ export function Projects() {
                   </ul>
                 </div>
 
-                <ul className="mt-6 flex flex-wrap gap-1.5">
+                <ul className="mt-4 flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
                     <li
                       key={tag}
@@ -165,10 +172,37 @@ export function Projects() {
         </div>
 
         {/* Desktop horizontal scrub indicator */}
-        <div className="mx-auto mt-8 hidden max-w-6xl px-8 lg:block">
-          <div className="flex items-center justify-between text-xs font-mono text-ink-muted">
-            <span>01 — {projectsData[0].title}</span>
-            <span>0{projectsData.length} — {projectsData[projectsData.length - 1].title}</span>
+        <div className="mx-auto mt-5 hidden max-w-6xl px-8 lg:block">
+          <div className="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
+            <span className="inline-flex items-center gap-2 text-ink">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-accent"
+              />
+              <span>
+                {activeProject.index} — {activeProject.title}
+              </span>
+            </span>
+
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                {projectsData.map((project, idx) => (
+                  <span
+                    key={project.id}
+                    className={`rounded px-1.5 py-0.5 text-[11px] transition-colors duration-200 ${
+                      idx === activeIndex
+                        ? "bg-accent-soft font-semibold text-accent"
+                        : "text-ink-muted/70"
+                    }`}
+                  >
+                    {project.index}
+                  </span>
+                ))}
+              </div>
+              <span className="text-ink-muted">
+                0{activeIndex + 1} / 0{projectsData.length}
+              </span>
+            </div>
           </div>
           <div
             aria-hidden="true"

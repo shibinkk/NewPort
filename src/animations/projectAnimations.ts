@@ -6,7 +6,9 @@ export function animateProjectsHorizontal(
   sectionEl: HTMLElement,
   pinWrapperEl: HTMLElement,
   trackEl: HTMLElement,
-  progressBarEl: HTMLElement | null
+  progressBarEl: HTMLElement | null,
+  totalProjects: number,
+  onActiveIndexChange?: (index: number) => void
 ): () => void {
   ensureGsapRegistered();
 
@@ -24,23 +26,36 @@ export function animateProjectsHorizontal(
 
     if (getScrollAmount() <= 0) return;
 
+    let lastIndex = 0;
+
     const tween = gsap.to(trackEl, {
       x: () => -getScrollAmount(),
       ease: "none",
       force3D: true,
+      onUpdate: function () {
+        const progress = this.progress();
+        if (progressBarEl) {
+          progressBarEl.style.transform = `scaleX(${progress})`;
+        }
+        if (onActiveIndexChange && totalProjects > 1) {
+          const nextIndex = Math.min(
+            totalProjects - 1,
+            Math.max(0, Math.round(progress * (totalProjects - 1)))
+          );
+          if (nextIndex !== lastIndex) {
+            lastIndex = nextIndex;
+            onActiveIndexChange(nextIndex);
+          }
+        }
+      },
       scrollTrigger: {
         trigger: pinWrapperEl,
-        start: "top 96px",
+        start: "top 80px",
         end: () => `+=${getScrollAmount()}`,
         pin: true,
         scrub: 0.25,
         anticipatePin: 1,
         invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          if (progressBarEl) {
-            progressBarEl.style.transform = `scaleX(${self.progress})`;
-          }
-        },
       },
     });
 
