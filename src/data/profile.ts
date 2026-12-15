@@ -8,6 +8,8 @@ export interface ProfileData {
   email: string;
   linkedinUrl: string;
   linkedinDisplay: string;
+  githubUrl: string;
+  githubDisplay: string;
   bio: string[];
   highlights: {
     label: string;
@@ -28,6 +30,8 @@ export const profileData: ProfileData = {
   email: "shibinkk17@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/shibinkk",
   linkedinDisplay: "linkedin.com/in/shibinkk",
+  githubUrl: "https://github.com/shibinkk",
+  githubDisplay: "github.com/shibinkk",
   bio: [
     "QA Engineer with hands-on experience in Manual Testing, Playwright and Selenium WebDriver automation, API Testing using Postman, and Performance Testing using JMeter.",
     "Currently working as an SDET at Gritstone Technologies, ensuring quality across a three-product HRMS platform (Espacia HR Portal, Espace Employee Portal, and a cross-platform Mobile Application). Experienced in designing test cases, executing functional and regression suites, reporting defects through Jira and Azure DevOps, and collaborating closely within Agile teams.",

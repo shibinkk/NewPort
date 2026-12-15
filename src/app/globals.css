@@ -1,23 +1,55 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --theme-paper: #faf9f6;
+  --theme-surface: #ffffff;
+  --theme-stone-soft: #f2f0eb;
+  --theme-ink: #141413;
+  --theme-ink-muted: #575651;
+  --theme-border-hairline: #e4e1da;
+  --theme-accent: #0f766e;
+  --theme-accent-soft: #e6f4f1;
+  --theme-grid-line: rgba(20, 20, 19, 0.035);
+  --theme-scrollbar-thumb: #d6d2c9;
+  --theme-scrollbar-thumb-hover: #a8a399;
+}
+
+html.dark {
+  color-scheme: dark;
+  --theme-paper: #0e100f;
+  --theme-surface: #161918;
+  --theme-stone-soft: #1d2120;
+  --theme-ink: #f3f2ed;
+  --theme-ink-muted: #a4a39b;
+  --theme-border-hairline: #2a2e2c;
+  --theme-accent: #2dd4bf;
+  --theme-accent-soft: rgba(45, 212, 191, 0.14);
+  --theme-grid-line: rgba(243, 242, 237, 0.04);
+  --theme-scrollbar-thumb: #353a37;
+  --theme-scrollbar-thumb-hover: #4e5551;
+}
+
 @theme inline {
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #faf9f6;
-  --color-surface: #ffffff;
-  --color-stone-soft: #f2f0eb;
-  --color-ink: #141413;
-  --color-ink-muted: #575651;
-  --color-border-hairline: #e4e1da;
-  --color-accent: #0f766e;
-  --color-accent-soft: #e6f4f1;
+  --color-paper: var(--theme-paper);
+  --color-surface: var(--theme-surface);
+  --color-stone-soft: var(--theme-stone-soft);
+  --color-ink: var(--theme-ink);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-border-hairline: var(--theme-border-hairline);
+  --color-accent: var(--theme-accent);
+  --color-accent-soft: var(--theme-accent-soft);
 }
 
 html {
-  background-color: #faf9f6;
-  color: #141413;
+  background-color: var(--theme-paper);
+  color: var(--theme-ink);
 }
 
 html.lenis,
@@ -38,10 +70,11 @@ html.lenis body {
 }
 
 body {
-  background-color: #faf9f6;
-  color: #141413;
+  background-color: var(--theme-paper);
+  color: var(--theme-ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  transition: background-color 200ms ease, color 200ms ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -53,7 +86,7 @@ section[id] {
 
 /* Visible accessible keyboard focus ring */
 :focus-visible {
-  outline: 2px solid #0f766e;
+  outline: 2px solid var(--theme-accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -61,15 +94,15 @@ section[id] {
 /* Subtle editorial paper grid background utility */
 .bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(20, 20, 19, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 19, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--theme-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--theme-grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 /* Clean horizontal scrollbar for manual certificate browsing */
 .cert-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #c8c4ba transparent;
+  scrollbar-color: var(--theme-scrollbar-thumb) transparent;
 }
 
 .cert-scroll::-webkit-scrollbar {
@@ -81,12 +114,12 @@ section[id] {
 }
 
 .cert-scroll::-webkit-scrollbar-thumb {
-  background-color: #d6d2c9;
+  background-color: var(--theme-scrollbar-thumb);
   border-radius: 9999px;
 }
 
 .cert-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #a8a399;
+  background-color: var(--theme-scrollbar-thumb-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

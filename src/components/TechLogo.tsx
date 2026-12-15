@@ -98,10 +98,12 @@ export function TechLogo({
   name,
   size = 15,
   className = "",
+  invertInDark = true,
 }: {
   name: string;
   size?: number;
   className?: string;
+  invertInDark?: boolean;
 }) {
   const fileLogo = FILE_LOGO_MAP[name];
   const fallback = fileLogo ?? { src: "/icons/check.svg", alt: `${name} icon` };
@@ -133,7 +135,9 @@ export function TechLogo({
       width={size}
       height={size}
       loading="eager"
-      className={`shrink-0 object-contain ${className}`}
+      className={`shrink-0 object-contain ${
+        name === "GitHub" && invertInDark ? "dark:invert" : ""
+      } ${className}`}
     />
   );
 }

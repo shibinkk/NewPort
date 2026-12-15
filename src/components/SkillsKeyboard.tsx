@@ -179,6 +179,7 @@ function ToolKeycap({
         <TechLogo
           name={item.name}
           size={18}
+          invertInDark={false}
           className="mt-1 h-[17px] w-[17px] transition-transform duration-200 group-hover:scale-110 sm:h-[19px] sm:w-[19px]"
         />
       </button>
@@ -266,7 +267,7 @@ export function SkillsKeyboard() {
             </div>
 
             {/* Outer 3D Keyboard Case (light sage-ivory frame matching UI) */}
-            <div className="relative z-10 rounded-[22px] border border-[#C8D3CE] border-b-[11px] border-b-[#B2C0BA] bg-gradient-to-b from-[#EAEFED] via-[#DCE4E0] to-[#CFD9D4] p-3 shadow-[0_26px_48px_-16px_rgba(20,20,19,0.18)] transition-transform duration-500 ease-out sm:p-4 lg:[transform:rotateX(7deg)] lg:hover:[transform:rotateX(2deg)]">
+            <div className="relative z-10 rounded-[22px] border border-[#C8D3CE] border-b-[11px] border-b-[#B2C0BA] bg-gradient-to-b from-[#EAEFED] via-[#DCE4E0] to-[#CFD9D4] p-3 shadow-[0_26px_48px_-16px_rgba(20,20,19,0.18)] transition-transform duration-500 ease-out dark:border-[#323a37] dark:border-b-[#1f2623] dark:shadow-[0_26px_48px_-16px_rgba(0,0,0,0.55)] sm:p-4 lg:[transform:rotateX(7deg)] lg:hover:[transform:rotateX(2deg)]">
               {/* Inner recessed switch plate */}
               <div
                 role="listbox"
@@ -591,7 +592,7 @@ export function SkillsKeyboard() {
             className="mt-5 grid items-center gap-6 md:grid-cols-12"
           >
             <div className="flex items-center gap-4 md:col-span-5">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-accent/35 bg-gradient-to-b from-[#FFFFFF] to-[#EFF7F5] shadow-[0_5px_0_#C7E0DA,0_10px_18px_rgba(15,118,110,0.12)]">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-accent/35 bg-gradient-to-b from-[#FFFFFF] to-[#EFF7F5] shadow-[0_5px_0_#C7E0DA,0_10px_18px_rgba(15,118,110,0.12)] dark:from-[#1d2523] dark:to-[#131918] dark:shadow-[0_5px_0_#134e48,0_10px_18px_rgba(0,0,0,0.35)]">
                 <TechLogo name={activeKey.name} size={32} />
               </div>
               <div>

@@ -352,7 +352,7 @@ function TimelineSection({
                     </h4>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
                       {orgLogoMap[item.id] && (
-                        <span className="inline-flex items-center rounded-md border border-border-hairline bg-paper px-2 py-1">
+                        <span className="inline-flex items-center rounded-md border border-border-hairline bg-[#faf9f6] px-2 py-1">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={orgLogoMap[item.id].src}

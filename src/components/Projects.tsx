@@ -71,7 +71,7 @@ export function Projects() {
               className="grid overflow-hidden rounded-2xl border border-border-hairline bg-surface shadow-[0_2px_16px_rgba(20,20,19,0.03)] lg:w-[86vw] lg:max-w-[1000px] lg:shrink-0 lg:grid-cols-12"
             >
               {/* Visual showcase */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-border-hairline bg-[#ECEAE3] lg:col-span-5 lg:aspect-auto lg:min-h-[440px] lg:border-b-0 lg:border-r">
+              <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-border-hairline bg-stone-soft lg:col-span-5 lg:aspect-auto lg:min-h-[440px] lg:border-b-0 lg:border-r">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={project.image}

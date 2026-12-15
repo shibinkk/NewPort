@@ -173,10 +173,15 @@ export function Contact() {
                 {profileData.linkedinDisplay}
               </a>
 
-              <div className="flex items-center gap-3 rounded-xl border border-border-hairline bg-surface p-4 text-sm text-ink-muted">
-                <ColorIcon name="location" size={17} />
-                {profileData.location}
-              </div>
+              <a
+                href={profileData.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-xl border border-border-hairline bg-surface p-4 text-sm font-medium text-ink transition-colors hover:border-ink/30"
+              >
+                <TechLogo name="GitHub" size={17} />
+                {profileData.githubDisplay}
+              </a>
             </div>
           </div>
 
@@ -220,7 +225,7 @@ export function Contact() {
                     className="mt-2 w-full rounded-xl border border-border-hairline bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
                   />
                   {errors.name && (
-                    <p role="alert" className="mt-1.5 text-xs text-red-700">
+                    <p role="alert" className="mt-1.5 text-xs text-red-700 dark:text-red-400">
                       {errors.name.message}
                     </p>
                   )}
@@ -248,7 +253,7 @@ export function Contact() {
                     className="mt-2 w-full rounded-xl border border-border-hairline bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
                   />
                   {errors.email && (
-                    <p role="alert" className="mt-1.5 text-xs text-red-700">
+                    <p role="alert" className="mt-1.5 text-xs text-red-700 dark:text-red-400">
                       {errors.email.message}
                     </p>
                   )}
@@ -277,7 +282,7 @@ export function Contact() {
                   className="mt-2 w-full rounded-xl border border-border-hairline bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
                 />
                 {errors.subject && (
-                  <p role="alert" className="mt-1.5 text-xs text-red-700">
+                  <p role="alert" className="mt-1.5 text-xs text-red-700 dark:text-red-400">
                     {errors.subject.message}
                   </p>
                 )}
@@ -305,7 +310,7 @@ export function Contact() {
                   className="mt-2 min-h-[130px] w-full flex-1 resize-y rounded-xl border border-border-hairline bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
                 />
                 {errors.message && (
-                  <p role="alert" className="mt-1.5 text-xs text-red-700">
+                  <p role="alert" className="mt-1.5 text-xs text-red-700 dark:text-red-400">
                     {errors.message.message}
                   </p>
                 )}
@@ -337,7 +342,7 @@ export function Contact() {
                       ? "border-accent/30 bg-accent-soft text-accent"
                       : submitState.status === "fallback"
                         ? "border-border-hairline bg-paper text-ink"
-                        : "border-red-300 bg-red-50 text-red-800"
+                        : "border-red-300 bg-red-50 text-red-800 dark:border-red-800/60 dark:bg-red-950/40 dark:text-red-300"
                       }`}
                     role="status"
                   >
